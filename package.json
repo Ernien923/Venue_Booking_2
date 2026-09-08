@@ -1,0 +1,30 @@
+{
+  "name": "venue_booking",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon ./app.js",
+    "start": "node scripts/check-docker.js && docker compose up -d && node scripts/wait-db.js",
+    "stop": "docker compose stop",
+    "db:reset": "docker compose down -v && docker compose up -d && node scripts/wait-db.js",
+    "migration:create": "typeorm migration:create -o",
+    "migration:generate": "typeorm migration:generate -d ./db/data-source.js -o ./db/migrations/Auto",
+    "migration:run": "typeorm migration:run -d ./db/data-source.js",
+    "migration:revert": "typeorm migration:revert -d ./db/data-source.js",
+    "seeds": "node db/seed.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "nodemon": "^3.1.14",
+    "pg": "^8.23.0",
+    "typeorm": "^1.1.0"
+  }
+}
