@@ -4,12 +4,14 @@ const {
   isStringValid,
   isPasswordValid,
   isEmailValid,
+  isUUIDValid,
 } = require("../utils/validate");
 const { appError } = require("../utils/appError");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const userService = {
+  // 使用者註冊
   signUp: async (name, email, password, role) => {
     if (
       !isStringValid(name) ||
@@ -49,6 +51,7 @@ const userService = {
     };
   },
 
+  // 使用者登入
   signIn: async (email, password) => {
     if (!isStringValid(email) || !isStringValid(password))
       throw appError(400, "欄位請填寫完全");
@@ -90,7 +93,33 @@ const userService = {
     };
   },
 
-  createBooking: async () => {},
+  // 使用者預約場地
+  createBooking: async (user_id, venue_id, time_range, status) => {
+    if (
+      !isStringValid(user_id) ||
+      !isStringValid(venue_id) ||
+      !isStringValid(time_range) ||
+      !isStringValid(status)
+    )
+      throw appError(400, "欄位請填寫完全");
+
+    // 檢查 UUID 是否符合格式
+    if (!isUUIDValid(user_id) || !isUUIDValid(venue_id))
+      throw appError(400, "UUID 不符合格式");
+
+    // 檢查 status 是否為有效字串
+    if (
+      ["pending", "confirmed", "completed", "cancelled", "no_show"].includes(
+        status,
+      )
+    )
+      throw appError(400, "狀態欄位填寫錯誤");
+
+    // 查詢場地是否存在
+    const venueRepo = dataSource.getRepository("Venue");
+    const venue = await venueRepo.findOneBy({ id: venue_id });
+    if (!venue) throw appError(400, "該場地不存在");
+  },
 };
 
 module.exports = userService;

@@ -5,4 +5,6 @@ router.get("/", userController.getAllUsers);
 router.post("/signup", userController.signUp);
 router.post("/signin", userController.signIn);
 
+router.post("/booking", userController.createBooking);
+
 module.exports = router;

@@ -38,8 +38,22 @@ const userController = {
     }
   },
 
-  // 預約場地
-  createBooking: async (req, res, next) => {},
+  // 使用者預約場地
+  createBooking: async (req, res, next) => {
+    try {
+      const { venue_id, time_range, status } = req.body;
+      const { id } = req.user;
+      const booking = await userService.createBooking(
+        id,
+        venue_id,
+        time_range,
+        status,
+      );
+      res.status(201).json({ status: "success", data: booking });
+    } catch (error) {
+      next(error);
+    }
+  },
 };
 
 module.exports = userController;

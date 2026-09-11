@@ -21,6 +21,21 @@ const adminController = {
     );
     res.status(201).json({ status: "success", data: venue });
   },
+
+  // 3. 編輯場地
+  updateVenue: async (req, res, next) => {
+    const { name, description, category, staff_id, is_active } = req.body;
+    const { venueId } = req.params;
+    const venue = await adminService.updateVenue(
+      venueId,
+      name,
+      description,
+      category,
+      staff_id,
+      is_active,
+    );
+    res.status(200).json({ status: "success", data: venue });
+  },
 };
 
 module.exports = adminController;

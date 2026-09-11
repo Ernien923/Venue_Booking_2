@@ -5,6 +5,7 @@ const { DataSource } = require("typeorm");
 const User = require("../entities/user");
 const Venue = require("../entities/venue");
 const VenueRule = require("../entities/venueRule");
+const Booking = require("../entities/booking");
 
 const dataSource = new DataSource({
   type: "postgres",
@@ -20,7 +21,7 @@ const dataSource = new DataSource({
 
   connectTimeoutMS: 5000,
 
-  entities: [User, Venue, VenueRule],
+  entities: [User, Venue, VenueRule, Booking],
   migrations: ["db/migrations/*.js"],
 });
 
