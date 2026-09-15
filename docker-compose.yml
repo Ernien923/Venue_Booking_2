@@ -1,5 +1,5 @@
 volumes:
-  venuePgData:
+  venuePgData2:
 
 services:
   postgres:
@@ -11,7 +11,7 @@ services:
       - TZ=Asia/Taipei
       - PGTZ=Asia/Taipei
     volumes:
-      - venuePgData:/var/lib/postgresql/data
+      - venuePgData2:/var/lib/postgresql/data
     ports:
       - "${DB_PORT:-5432}:5432"
     healthcheck:

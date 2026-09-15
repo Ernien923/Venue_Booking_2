@@ -2,7 +2,7 @@
 
 require("dotenv").config();
 const { dataSource } = require("../db/data-source");
-const userService = require("../services/user");
+const authService = require("../services/auth");
 
 const adminSeed = async () => {
   try {
@@ -15,7 +15,7 @@ const adminSeed = async () => {
       password: process.env.ADMIN_PASSWORD,
       role: "admin",
     };
-    const admin = await userService.signUp(
+    const admin = await authService.register(
       adminInfo.name,
       adminInfo.email,
       adminInfo.password,

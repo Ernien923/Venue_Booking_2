@@ -1,19 +1,13 @@
 const { dataSource } = require("../db/data-source");
-const userService = require("../services/user");
+const authService = require("../services/auth");
 
-const userController = {
-  getAllUsers: async (req, res, next) => {
-    const userRepo = dataSource.getRepository("User");
-    const user = await userRepo.find();
-    res.status(200).json({ status: "success", data: user });
-  },
-
+const authController = {
   // 使用者註冊
-  signUp: async (req, res, next) => {
+  register: async (req, res, next) => {
     try {
       const { name, email, password } = req.body;
       const role = "member";
-      const user = await userService.signUp(name, email, password, role);
+      const user = await authService.register(name, email, password, role);
       res.status(201).json({ status: "success", data: { user } });
     } catch (error) {
       next(error);
@@ -21,22 +15,37 @@ const userController = {
   },
 
   // 使用者登入
-  signIn: async (req, res, next) => {
+  logIn: async (req, res, next) => {
     try {
       const { email, password } = req.body;
-      const { token, tokenOption, user } = await userService.signIn(
-        email,
-        password,
-      );
-      res.cookie("token", token, tokenOption);
+      const {
+        accessToken,
+        refreshToken,
+        accessTokenOption,
+        refreshTokenOption,
+        user,
+      } = await authService.login(email, password);
+
+      // access token 寫入 cookie
+      res.cookie("accesstoken", accessToken, accessTokenOption);
+
+      // refresh token 寫入 cookie
+      res.cookie("refreshtoken", refreshToken, refreshTokenOption);
+
       res.status(200).json({
         status: "success",
-        data: { token, user: { name: user.name, role: user.role } },
+        data: {
+          accessToken,
+          refreshToken,
+          user: { name: user.name, role: user.role },
+        },
       });
     } catch (error) {
       next(error);
     }
   },
+
+  // 使用者
 
   // 使用者預約場地
   createBooking: async (req, res, next) => {
@@ -56,4 +65,4 @@ const userController = {
   },
 };
 
-module.exports = userController;
+module.exports = authController;
