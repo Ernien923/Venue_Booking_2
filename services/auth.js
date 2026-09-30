@@ -30,11 +30,11 @@ const authService = {
     if (!isPasswordValid(password)) throw appError(400, pwdError);
 
     // 將信箱轉小寫
-    const email = email.trim().toLowerCase();
+    const regularEmail = email.trim().toLowerCase();
 
     // 檢查信箱是否重複
-    const Exist = await userRepo.findOneBy({ email });
-    if (Exist) throw appError(409, "信箱已經註冊");
+    const exist = await userRepo.findOneBy({ email: regularEmail });
+    if (exist) throw appError(409, "信箱已經註冊");
 
     // 密碼做雜湊
     const password_hash = await bcrypt.hash(password, 10);
@@ -42,7 +42,7 @@ const authService = {
     // 資料寫入
     const newUser = {
       name,
-      email,
+      email: regularEmail,
       password_hash,
       role,
     };
@@ -61,10 +61,10 @@ const authService = {
     const userRepo = dataSource.getRepository("User");
 
     // 將信箱轉小寫
-    const email = email.trim().toLowerCase();
+    const regularEmail = email.trim().toLowerCase();
 
     // 檢查信箱是否存在
-    const user = await userRepo.findOneBy({ email });
+    const user = await userRepo.findOneBy({ email: regularEmail });
     if (!user) throw appError(400, "使用者不存在或密碼錯誤");
 
     // 檢查密碼是否正確

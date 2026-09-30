@@ -1,4 +1,3 @@
-const { dataSource } = require("../db/data-source");
 const authService = require("../services/auth");
 
 const authController = {
