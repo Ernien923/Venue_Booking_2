@@ -106,6 +106,24 @@ const authService = {
 
     // 將 refresh token 存入資料表
 
+    // 1. 取得當下時間
+    const now = new Date();
+
+    // 2. 計算過期時間
+    const refreshExpires = new Date(
+      now.getTime() + refreshTokenOption.maxAge,
+    ).toISOString();
+
+    // 3. 寫入資料表
+    const refreshRepo = dataSource.getRepository("RefreshToken");
+    const hashRefreshToken = await bcrypt.hash(refreshToken, 10);
+    const refreshData = {
+      user_id: user.id,
+      token_hash: hashRefreshToken,
+      expires_at: refreshExpires,
+    };
+    const refresh = await refreshRepo.save(refreshData);
+
     return {
       accessToken,
       refreshToken,

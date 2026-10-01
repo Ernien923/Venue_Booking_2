@@ -44,7 +44,7 @@ const authController = {
     }
   },
 
-  // 使用者
+  // refresh token 更新
 
   // 使用者預約場地
   createBooking: async (req, res, next) => {
